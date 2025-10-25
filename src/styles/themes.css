@@ -1,0 +1,147 @@
+/* Theme-aware CSS custom properties for centralized color management */
+
+:root {
+  /* Light theme colors (default) */
+  --bg-primary: 248 250 252; /* slate-50 */
+  --bg-secondary: 255 255 255; /* white */
+  --bg-tertiary: 241 245 249; /* slate-100 */
+  --bg-accent: 238 242 255; /* indigo-50 */
+
+  --text-primary: 15 23 42; /* slate-900 */
+  --text-secondary: 51 65 85; /* slate-700 */
+  --text-muted: 71 85 105; /* slate-600 */
+  --text-accent: 67 56 202; /* indigo-600 */
+
+  --border-primary: 226 232 240; /* slate-200 */
+  --border-secondary: 203 213 225; /* slate-300 */
+  --border-accent: 199 210 254; /* indigo-200 */
+
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+
+  /* SVG colors */
+  --svg-grid: 229 231 235; /* slate-200 */
+  --svg-path-secondary: 148 163 184; /* slate-400 */
+  --svg-path-primary: 79 70 229; /* indigo-600 */
+  --svg-marker: 16 185 129; /* emerald-500 */
+  --svg-marker-end: 185 28 28; /* red-600 */
+}
+
+/* Dark theme overrides */
+.dark {
+  --bg-primary: 15 23 42; /* slate-900 */
+  --bg-secondary: 30 41 59; /* slate-800 */
+  --bg-tertiary: 51 65 85; /* slate-700 */
+  --bg-accent: 30 58 138; /* indigo-900 */
+
+  --text-primary: 241 245 249; /* slate-100 */
+  --text-secondary: 203 213 225; /* slate-300 */
+  --text-muted: 148 163 184; /* slate-400 */
+  --text-accent: 165 180 252; /* indigo-400 */
+
+  --border-primary: 51 65 85; /* slate-700 */
+  --border-secondary: 71 85 105; /* slate-600 */
+  --border-accent: 67 56 202; /* indigo-600 */
+
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+
+  /* SVG colors for dark theme */
+  --svg-grid: 51 65 85; /* slate-700 */
+  --svg-path-secondary: 100 116 139; /* slate-500 */
+  --svg-path-primary: 129 140 248; /* indigo-400 */
+  --svg-marker: 16 185 129; /* emerald-500 (same, good contrast) */
+  --svg-marker-end: 220 38 38; /* red-600 (lighter for dark bg) */
+}
+
+/* Theme-aware utility classes */
+.theme-bg-primary { background-color: rgb(var(--bg-primary)); }
+.theme-bg-secondary { background-color: rgb(var(--bg-secondary)); }
+.theme-bg-tertiary { background-color: rgb(var(--bg-tertiary)); }
+.theme-bg-accent { background-color: rgb(var(--bg-accent)); }
+
+.theme-text-primary { color: rgb(var(--text-primary)); }
+.theme-text-secondary { color: rgb(var(--text-secondary)); }
+.theme-text-muted { color: rgb(var(--text-muted)); }
+.theme-text-accent { color: rgb(var(--text-accent)); }
+
+.theme-border-primary { border-color: rgb(var(--border-primary)); }
+.theme-border-secondary { border-color: rgb(var(--border-secondary)); }
+.theme-border-accent { border-color: rgb(var(--border-accent)); }
+
+.theme-shadow { box-shadow: var(--shadow); }
+
+/* Card component styles */
+.theme-card {
+  border-radius: 1rem;
+  border: 1px solid rgb(var(--border-primary));
+  box-shadow: var(--shadow);
+  background-color: rgb(var(--bg-secondary));
+}
+
+.theme-card-header {
+  @apply mb-4 text-lg font-semibold;
+  color: rgb(var(--text-primary));
+}
+
+/* Input styles */
+.theme-input {
+  border-radius: 0.5rem;
+  border: 1px solid rgb(var(--border-secondary));
+  padding: 0.5rem 0.75rem;
+  background-color: rgb(var(--bg-secondary));
+  color: rgb(var(--text-primary));
+}
+
+.theme-input:focus {
+  @apply outline-none ring-2;
+  border-color: rgb(var(--text-accent));
+  --tw-ring-color: rgb(var(--text-accent) / 0.2);
+}
+
+.theme-input:disabled {
+  background-color: rgb(var(--bg-tertiary));
+  color: rgb(var(--text-secondary));
+}
+
+/* Button styles */
+.theme-btn-primary {
+  border-radius: 0.75rem;
+  padding: 0.5rem 1rem;
+  background-color: rgb(var(--text-accent));
+  color: white;
+  box-shadow: var(--shadow);
+}
+
+.theme-btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.theme-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.theme-btn-secondary {
+  border-radius: 0.5rem;
+  border: 1px solid rgb(var(--border-secondary));
+  padding: 0.375rem 0.75rem;
+  background-color: rgb(var(--bg-secondary));
+  color: rgb(var(--text-primary));
+}
+
+.theme-btn-secondary:hover {
+  background-color: rgb(var(--bg-tertiary));
+}
+
+/* Stat component styles */
+.theme-stat-highlight {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(var(--border-accent));
+  padding: 1rem;
+  background-color: rgb(var(--bg-accent));
+}
+
+.theme-stat-normal {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(var(--border-primary));
+  padding: 1rem;
+  background-color: rgb(var(--bg-tertiary));
+}

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { ThemeToggle } from "./components/ThemeToggle";
 
 /**
  * Skate Drop & Turn G-Force Playground (Animated, Centered, Scales with Radius, With Pre-drop & Runway)
@@ -62,43 +63,49 @@ export default function GFPlayground() {
   const last = history[0];
 
   return (
-    <div className="min-h-screen w-full bg-slate-50 text-slate-900">
+    <div className="min-h-screen w-full theme-bg-primary theme-text-primary">
+      {/* Toolbar at the top */}
+      <div className="theme-bg-secondary border-b theme-border-primary px-4 py-2">
+        <div className="mx-auto max-w-5xl flex justify-end">
+          <ThemeToggle />
+        </div>
+      </div>
       <div className="mx-auto max-w-5xl px-4 py-8">
         <header className="mb-6">
           <h1 className="text-3xl font-bold tracking-tight">Skate Drop & Turn G-Force Playground</h1>
-          <p className="mt-2 text-slate-600">Tweak the parameters, then hit <b>Run</b>. The animation includes a <b>vertical pre-drop</b>, a <b>concave arc</b>, and a <b>horizontal runway</b>. The whole composition scales with radius and stays centered.</p>
+          <p className="mt-2 theme-text-secondary">Tweak the parameters, then hit <b>Run</b>. The animation includes a <b>vertical pre-drop</b>, a <b>concave arc</b>, and a <b>horizontal runway</b>. The whole composition scales with radius and stays centered.</p>
         </header>
 
         <div className="grid gap-6 md:grid-cols-2">
           {/* Controls */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-xl font-semibold">Inputs</h2>
+          <div className="theme-card p-5">
+            <h2 className="mb-3 text-lg font-semibold theme-text-primary">Inputs</h2>
 
             {/* Height */}
-            <label className="mb-2 block text-sm font-medium">Drop height h (m)</label>
+            <label className="mb-2 block text-sm font-medium theme-text-primary">Drop height h (m)</label>
             <div className="flex items-center gap-3">
               <input type="range" min={1} max={200} step={1} value={height} onChange={e=>setHeight(parseFloat((e.target as HTMLInputElement).value))} className="w-full" />
-              <input type="number" value={height} onChange={e=>setHeight(+e.target.value)} className="w-28 rounded-lg border px-3 py-2" />
+              <input type="number" value={height} onChange={e=>setHeight(+e.target.value)} className="theme-input w-28" />
             </div>
 
             {/* Radius */}
-            <label className="mt-4 mb-2 block text-sm font-medium">Turn radius r (m)</label>
+            <label className="mt-4 mb-2 block text-sm font-medium theme-text-primary">Turn radius r (m)</label>
             <div className="flex items-center gap-3">
               <input type="range" min={1} max={120} step={0.5} value={radius} onChange={e=>setRadius(parseFloat((e.target as HTMLInputElement).value))} className="w-full" />
-              <input type="number" value={radius} step={0.1} min={0.1} onChange={e=>setRadius(+e.target.value)} className="w-28 rounded-lg border px-3 py-2" />
+              <input type="number" value={radius} step={0.1} min={0.1} onChange={e=>setRadius(+e.target.value)} className="theme-input w-28" />
             </div>
 
             {/* Angle */}
-            <label className="mt-4 mb-2 block text-sm font-medium">Arc angle θ (degrees)</label>
+            <label className="mt-4 mb-2 block text-sm font-medium theme-text-primary">Arc angle θ (degrees)</label>
             <div className="flex items-center gap-3">
               <input type="range" min={5} max={180} step={5} value={angleDeg} onChange={e=>setAngleDeg(parseFloat((e.target as HTMLInputElement).value))} className="w-full" />
-              <input type="number" value={angleDeg} min={0} max={360} onChange={e=>setAngleDeg(+e.target.value)} className="w-28 rounded-lg border px-3 py-2" />
+              <input type="number" value={angleDeg} min={0} max={360} onChange={e=>setAngleDeg(+e.target.value)} className="theme-input w-28" />
             </div>
 
             {/* Straight segments */}
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-2 block text-sm font-medium">Pre-drop (m)</label>
+                <label className="mb-2 block text-sm font-medium theme-text-primary">Pre-drop (m)</label>
                 <input
                   type="number"
                   value={useHeightForPre ? height : preDropM}
@@ -106,9 +113,9 @@ export default function GFPlayground() {
                   step={0.5}
                   disabled={useHeightForPre}
                   onChange={e=>setPreDropM(+e.target.value)}
-                  className="w-full rounded-lg border px-3 py-2 disabled:bg-slate-100"
+                  className="theme-input w-full disabled:theme-bg-tertiary"
                 />
-                <label className="mt-2 inline-flex items-center gap-2 text-sm">
+                <label className="mt-2 inline-flex items-center gap-2 text-sm theme-text-primary">
                   <input type="checkbox" checked={useHeightForPre} onChange={(e)=>setUseHeightForPre(e.target.checked)} />
                   Use drop height h for pre-drop
                 </label>
@@ -116,7 +123,7 @@ export default function GFPlayground() {
 
               {/* Runway: slider + number */}
               <div>
-                <label className="mb-2 block text-sm font-medium">Runway (m)</label>
+                <label className="mb-2 block text-sm font-medium theme-text-primary">Runway (m)</label>
                 <div className="flex items-center gap-3">
                   <input
                     type="range"
@@ -133,33 +140,33 @@ export default function GFPlayground() {
                     min={0}
                     step={0.5}
                     onChange={e=>setRunwayM(+e.target.value)}
-                    className="w-24 rounded-lg border px-3 py-2"
+                    className="theme-input w-24"
                   />
                 </div>
               </div>
             </div>
 
             {/* Actual speed toggle */}
-            <div className="mt-6 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="mt-6 flex items-center justify-between rounded-xl theme-border-primary theme-bg-tertiary p-3">
               <div>
-                <div className="text-sm font-medium">Use actual peak speed (includes losses)</div>
-                <div className="text-xs text-slate-600">If off, simulation uses v = √(2 g h).</div>
+                <div className="text-sm font-medium theme-text-primary">Use actual peak speed (includes losses)</div>
+                <div className="text-xs theme-text-secondary">If off, simulation uses v = √(2 g h).</div>
               </div>
               <label className="inline-flex cursor-pointer items-center">
                 <input type="checkbox" className="peer sr-only" checked={useActualSpeed} onChange={e=>setUseActualSpeed(e.target.checked)} />
-                <div className="relative h-6 w-11 rounded-full bg-slate-300 peer-checked:bg-indigo-600 after:absolute after:left-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-5" />
+                <div className="relative h-6 w-11 rounded-full bg-slate-300 peer-checked:theme-text-accent after:absolute after:left-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-5" />
               </label>
             </div>
 
             {useActualSpeed && (
               <div className="mt-3 grid grid-cols-3 items-end gap-3">
                 <div className="col-span-2">
-                  <label className="mb-2 block text-sm font-medium">Peak speed</label>
-                  <input type="number" value={speedVal} min={0} step={0.1} onChange={e=>setSpeedVal(+e.target.value)} className="w-full rounded-lg border px-3 py-2" />
+                  <label className="mb-2 block text-sm font-medium theme-text-primary">Peak speed</label>
+                  <input type="number" value={speedVal} min={0} step={0.1} onChange={e=>setSpeedVal(+e.target.value)} className="theme-input w-full" />
                 </div>
                 <div>
-                  <label className="mb-2 block text-sm font-medium">Units</label>
-                  <select value={speedUnit} onChange={e=>setSpeedUnit(e.target.value as any)} className="w-full rounded-lg border px-3 py-2">
+                  <label className="mb-2 block text-sm font-medium theme-text-primary">Units</label>
+                  <select value={speedUnit} onChange={e=>setSpeedUnit(e.target.value as any)} className="theme-input w-full">
                     <option value="mph">mph</option>
                     <option value="mps">m/s</option>
                   </select>
@@ -167,12 +174,12 @@ export default function GFPlayground() {
               </div>
             )}
 
-            <button onClick={handleRun} className="mt-6 w-full rounded-xl bg-indigo-600 px-4 py-2 text-white shadow hover:bg-indigo-700 active:translate-y-px">Run</button>
+            <button onClick={handleRun} className="theme-btn-primary mt-6 w-full">Run</button>
           </div>
 
           {/* Outputs */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-xl font-semibold">Outputs</h2>
+          <div className="theme-card p-5">
+            <h2 className="mb-3 text-lg font-semibold theme-text-primary">Outputs</h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <Stat label="Ideal speed (no losses)" value={`${vIdeal.toFixed(2)} m/s (${msToMph(vIdeal).toFixed(1)} mph)`} />
               <Stat label="Speed used in turn" value={`${vUsed.toFixed(2)} m/s (${msToMph(vUsed).toFixed(1)} mph)`} />
@@ -184,23 +191,23 @@ export default function GFPlayground() {
             </div>
 
             {useActualSpeed && (
-              <div className="mt-4 rounded-xl bg-slate-50 p-4 text-sm">
-                <div className="font-medium">Energy loss estimate (vs. ideal free fall):</div>
-                <ul className="mt-2 list-disc pl-5 text-slate-700">
+              <div className="mt-4 rounded-xl theme-bg-tertiary p-4 text-sm">
+                <div className="font-medium theme-text-primary">Energy loss estimate (vs. ideal free fall):</div>
+                <ul className="mt-2 list-disc pl-5 theme-text-secondary">
                   <li>Loss fraction ≈ <span className="font-semibold">{(lossFrac * 100).toFixed(1)}%</span></li>
                   <li>Effective height converted to speed ≈ {((1 - lossFrac) * height).toFixed(1)} m (out of {height} m)</li>
-                  <li>“Lost” height equivalent ≈ {(lossFrac * height).toFixed(1)} m</li>
+                  <li>"Lost" height equivalent ≈ {(lossFrac * height).toFixed(1)} m</li>
                 </ul>
               </div>
             )}
 
             {last && (
-              <div className="mt-4 rounded-2xl border border-indigo-200 bg-indigo-50 p-4">
-                <div className="text-sm uppercase tracking-wide text-indigo-700">Last run summary</div>
-                <div className="mt-2 grid grid-cols-1 gap-2 text-indigo-900 md:grid-cols-2">
+              <div className="mt-4 rounded-2xl theme-border-accent theme-bg-accent p-4">
+                <div className="text-sm uppercase tracking-wide theme-text-accent">Last run summary</div>
+                <div className="mt-2 grid grid-cols-1 gap-2 theme-text-primary md:grid-cols-2">
                   <div>h = <b>{last.height.toFixed(1)}</b> m, r = <b>{last.radius.toFixed(1)}</b> m, θ = <b>{last.angleDeg.toFixed(0)}°</b></div>
                   <div>v_used = <b>{last.v.toFixed(2)}</b> m/s ({msToMph(last.v).toFixed(1)} mph)</div>
-                  <div>Peak g = <b className="text-indigo-800">{last.n.toFixed(2)} g</b></div>
+                  <div>Peak g = <b className="theme-text-accent">{last.n.toFixed(2)} g</b></div>
                   <div>Arc time = <b>{last.arcTime.toFixed(3)}</b> s</div>
                 </div>
               </div>
@@ -210,58 +217,58 @@ export default function GFPlayground() {
 
         {/* Animation + Notes */}
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-xl font-semibold">Animated Arc View</h2>
+          <div className="theme-card p-5">
+            <h2 className="mb-3 text-lg font-semibold theme-text-primary">Animated Arc View</h2>
             <SimView key={simKey} r={radius} theta={angleRad} v={vUsed} n={nLoad} arcTime={arcTime} preDropM={preDropUsedM} runwayM={runwayM} />
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-xl font-semibold">How the animation works</h2>
-            <ol className="list-decimal pl-5 text-slate-700 space-y-1 text-sm">
+          <div className="theme-card p-5">
+            <h2 className="mb-3 text-lg font-semibold theme-text-primary">How the animation works</h2>
+            <ol className="list-decimal pl-5 theme-text-secondary space-y-1 text-sm">
               <li>Path: vertical pre-drop → concave circular arc of radius <code>r</code> and angle <code>θ</code> → horizontal runway.</li>
               <li>Pre-drop time from rest: <code>t<sub>pre</sub> = √(2·L<sub>pre</sub>/g)</code>.</li>
               <li>Arc time: <code>t<sub>arc</sub> = r·θ / v</code> (θ in radians).</li>
               <li>Runway time: <code>t<sub>run</sub> = L<sub>run</sub> / v</code>.</li>
               <li>Total: <code>t<sub>total</sub> = t<sub>pre</sub> + t<sub>arc</sub> + t<sub>run</sub></code>.</li>
             </ol>
-            <p className="mt-3 text-xs text-slate-500">Press <b>Run</b> after changing inputs to restart the animation and log a new result.</p>
+            <p className="mt-3 text-xs theme-text-muted">Press <b>Run</b> after changing inputs to restart the animation and log a new result.</p>
           </div>
         </div>
 
         {/* History */}
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="mt-8 theme-card p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-xl font-semibold">Run History</h2>
-            <button className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50" onClick={()=>setHistory([])}>Clear</button>
+            <h2 className="mb-3 text-lg font-semibold theme-text-primary">Run History</h2>
+            <button className="theme-btn-secondary" onClick={()=>setHistory([])}>Clear</button>
           </div>
           {history.length === 0 ? (
-            <p className="text-slate-600">No runs yet. Adjust inputs and press <b>Run</b>.</p>
+            <p className="theme-text-secondary">No runs yet. Adjust inputs and press <b>Run</b>.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b bg-slate-50">
-                    <th className="p-2">Time</th>
-                    <th className="p-2">h (m)</th>
-                    <th className="p-2">r (m)</th>
-                    <th className="p-2">θ (°)</th>
-                    <th className="p-2">v_used (m/s)</th>
-                    <th className="p-2">n (g)</th>
-                    <th className="p-2">arc time (s)</th>
-                    <th className="p-2">loss %</th>
+                  <tr className="border-b theme-border-primary theme-bg-tertiary">
+                    <th className="p-2 theme-text-primary">Time</th>
+                    <th className="p-2 theme-text-primary">h (m)</th>
+                    <th className="p-2 theme-text-primary">r (m)</th>
+                    <th className="p-2 theme-text-primary">θ (°)</th>
+                    <th className="p-2 theme-text-primary">v_used (m/s)</th>
+                    <th className="p-2 theme-text-primary">n (g)</th>
+                    <th className="p-2 theme-text-primary">arc time (s)</th>
+                    <th className="p-2 theme-text-primary">loss %</th>
                   </tr>
                 </thead>
                 <tbody>
                   {history.map((run, i) => (
-                    <tr key={run.ts} className={`border-b ${i===0?"bg-indigo-50/50":""}`}>
-                      <td className="p-2">{new Date(run.ts).toLocaleTimeString()}</td>
-                      <td className="p-2">{run.height.toFixed(1)}</td>
-                      <td className="p-2">{run.radius.toFixed(1)}</td>
-                      <td className="p-2">{run.angleDeg.toFixed(0)}</td>
-                      <td className="p-2">{run.v.toFixed(2)}</td>
-                      <td className="p-2 font-semibold">{run.n.toFixed(2)}</td>
-                      <td className="p-2">{run.arcTime.toFixed(3)}</td>
-                      <td className="p-2">{(run.lossFrac*100).toFixed(1)}%</td>
+                    <tr key={run.ts} className={`border-b theme-border-primary ${i===0?"theme-bg-accent/30":""}`}>
+                      <td className="p-2 theme-text-primary">{new Date(run.ts).toLocaleTimeString()}</td>
+                      <td className="p-2 theme-text-primary">{run.height.toFixed(1)}</td>
+                      <td className="p-2 theme-text-primary">{run.radius.toFixed(1)}</td>
+                      <td className="p-2 theme-text-primary">{run.angleDeg.toFixed(0)}</td>
+                      <td className="p-2 theme-text-primary">{run.v.toFixed(2)}</td>
+                      <td className="p-2 font-semibold theme-text-primary">{run.n.toFixed(2)}</td>
+                      <td className="p-2 theme-text-primary">{run.arcTime.toFixed(3)}</td>
+                      <td className="p-2 theme-text-primary">{(run.lossFrac*100).toFixed(1)}%</td>
                     </tr>
                   ))}
                 </tbody>
@@ -271,15 +278,15 @@ export default function GFPlayground() {
         </div>
 
         {/* Help / formulas */}
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="mb-3 text-lg font-semibold">Formulas</h2>
-          <ul className="list-disc space-y-1 pl-5 text-slate-700">
+        <div className="mt-8 theme-card p-5">
+          <h2 className="mb-3 text-lg font-semibold theme-text-primary">Formulas</h2>
+          <ul className="list-disc space-y-1 pl-5 theme-text-secondary">
             <li>Ideal free-fall speed: <code>v = √(2 g h)</code></li>
             <li>Peak load: <code>n = a_c/g = v² / (r g)</code></li>
             <li>Arc time: <code>t = (r · θ) / v</code> with θ in radians</li>
             <li>Energy loss fraction (if using actual v): <code>1 − v² / (2 g h)</code></li>
           </ul>
-          <p className="mt-3 text-sm text-slate-600">Assumes constant-radius arc and near-constant speed through the turn. Real ramps use clothoid transitions; this is a first-order estimate.</p>
+          <p className="mt-3 text-sm theme-text-secondary">Assumes constant-radius arc and near-constant speed through the turn. Real ramps use clothoid transitions; this is a first-order estimate.</p>
         </div>
       </div>
     </div>
@@ -288,9 +295,9 @@ export default function GFPlayground() {
 
 function Stat({ label, value, highlight = false }: { label: string; value: string; highlight?: boolean }) {
   return (
-    <div className={`rounded-xl border p-4 ${highlight ? "border-indigo-300 bg-indigo-50" : "border-slate-200 bg-slate-50"}`}>
-      <div className="text-xs uppercase tracking-wide text-slate-500">{label}</div>
-      <div className={`mt-1 text-lg font-semibold ${highlight ? "text-indigo-800" : "text-slate-900"}`}>{value}</div>
+    <div className={highlight ? "theme-stat-highlight" : "theme-stat-normal"}>
+      <div className="text-xs uppercase tracking-wide theme-text-muted">{label}</div>
+      <div className={`mt-1 text-lg font-semibold ${highlight ? "theme-text-accent" : "theme-text-primary"}`}>{value}</div>
     </div>
   );
 }
@@ -470,14 +477,14 @@ function SimView(
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <div className="text-sm text-slate-600">
+        <div className="text-sm theme-text-secondary">
           t = <b>{t.toFixed(3)}</b> s of <b>{tTotal.toFixed(3)}</b> s
         </div>
         <div className="flex items-center gap-2">
-          <button className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50" onClick={() => setPlaying(p => !p)}>
+          <button className="theme-btn-secondary" onClick={() => setPlaying(p => !p)}>
             {playing ? "Pause" : "Play"}
           </button>
-          <button className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50" onClick={() => { setT(0); tRef.current = 0; setPlaying(true); }}>
+          <button className="theme-btn-secondary" onClick={() => { setT(0); tRef.current = 0; setPlaying(true); }}>
             Restart
           </button>
         </div>
@@ -486,42 +493,42 @@ function SimView(
       <svg
         viewBox={`0 0 ${vw} ${vh}`}
         preserveAspectRatio="xMidYMid meet"
-        className="h-auto w-full rounded-xl border border-slate-200 bg-white"
+        className="h-auto w-full rounded-xl theme-border-primary theme-bg-secondary"
       >
-        {/* light axes */}
-        <line x1={padding} y1={vh - padding} x2={vw - padding} y2={vh - padding} stroke="#e5e7eb" strokeWidth={2} />
-        <line x1={padding} y1={padding} x2={padding} y2={vh - padding} stroke="#e5e7eb" strokeWidth={2} />
+        {/* axes */}
+        <line x1={padding} y1={vh - padding} x2={vw - padding} y2={vh - padding} stroke="rgb(var(--svg-grid))" strokeWidth={2} />
+        <line x1={padding} y1={padding} x2={padding} y2={vh - padding} stroke="rgb(var(--svg-grid))" strokeWidth={2} />
 
         {/* pre-drop vertical */}
-        <line x1={startX} y1={startY - prePx} x2={startX} y2={startY} stroke="#94a3b8" strokeWidth={4} strokeLinecap="round" />
+        <line x1={startX} y1={startY - prePx} x2={startX} y2={startY} stroke="rgb(var(--svg-path-secondary))" strokeWidth={4} strokeLinecap="round" />
         {/* arc (concave) */}
-        <path ref={pathRef} d={`M ${startX},${startY} A ${Rpx},${Rpx} 0 ${largeArc} ${sweepFlag} ${endX},${endY}`} fill="none" stroke="#4f46e5" strokeWidth={4} />
+        <path ref={pathRef} d={`M ${startX},${startY} A ${Rpx},${Rpx} 0 ${largeArc} ${sweepFlag} ${endX},${endY}`} fill="none" stroke="rgb(var(--svg-path-primary))" strokeWidth={4} />
         {/* runway horizontal */}
-        <line x1={endX} y1={endY} x2={endX + runPx} y2={endY} stroke="#94a3b8" strokeWidth={4} strokeLinecap="round" />
+        <line x1={endX} y1={endY} x2={endX + runPx} y2={endY} stroke="rgb(var(--svg-path-secondary))" strokeWidth={4} strokeLinecap="round" />
 
         {/* markers/labels */}
-        <circle cx={startX} cy={startY - prePx} r={4} fill="#10b981" />
-        <text x={startX + 8} y={startY - prePx - 8} fontSize={12} fill="#065f46">drop start</text>
-        <circle cx={startX} cy={startY} r={3} fill="#10b981" />
-        <text x={startX + 8} y={startY - 8} fontSize={12} fill="#065f46">arc start</text>
-        <circle cx={endX} cy={endY} r={3} fill="#b91c1c" />
-        <text x={endX + 8} y={endY - 8} fontSize={12} fill="#7f1d1d">arc end</text>
-        <circle cx={endX + runPx} cy={endY} r={4} fill="#b91c1c" />
-        <text x={endX + runPx + 8} y={endY - 8} fontSize={12} fill="#7f1d1d">runway end</text>
+        <circle cx={startX} cy={startY - prePx} r={4} fill="rgb(var(--svg-marker))" />
+        <text x={startX + 8} y={startY - prePx - 8} fontSize={12} fill="rgb(var(--svg-marker))">drop start</text>
+        <circle cx={startX} cy={startY} r={3} fill="rgb(var(--svg-marker))" />
+        <text x={startX + 8} y={startY - 8} fontSize={12} fill="rgb(var(--svg-marker))">arc start</text>
+        <circle cx={endX} cy={endY} r={3} fill="rgb(var(--svg-marker-end))" />
+        <text x={endX + 8} y={endY - 8} fontSize={12} fill="rgb(var(--svg-marker-end))">arc end</text>
+        <circle cx={endX + runPx} cy={endY} r={4} fill="rgb(var(--svg-marker-end))" />
+        <text x={endX + runPx + 8} y={endY - 8} fontSize={12} fill="rgb(var(--svg-marker-end))">runway end</text>
 
         {/* moving dot */}
-        <circle cx={dotX} cy={dotY} r={6} fill="#1f2937" />
+        <circle cx={dotX} cy={dotY} r={6} fill="rgb(var(--text-primary))" />
       </svg>
 
       <div className="mt-4 grid grid-cols-3 items-center gap-3">
         <div className="col-span-2">
-          <div className="text-xs uppercase tracking-wide text-slate-500 mb-1">G-load (n = v²/(r g))</div>
-          <div className="h-3 w-full rounded-full bg-slate-200">
-            <div className="h-3 rounded-full bg-indigo-600" style={{ width: `${nPct * 100}%` }} />
+          <div className="text-xs uppercase tracking-wide theme-text-muted mb-1">G-load (n = v²/(r g))</div>
+          <div className="h-3 w-full rounded-full theme-bg-tertiary">
+            <div className="h-3 rounded-full theme-text-accent" style={{ width: `${nPct * 100}%` }} />
           </div>
-          <div className="mt-1 text-sm text-slate-700"><b>{n.toFixed(2)} g</b> (bar scales to 10 g)</div>
+          <div className="mt-1 text-sm theme-text-secondary"><b>{n.toFixed(2)} g</b> (bar scales to 10 g)</div>
         </div>
-        <div className="text-sm text-slate-600">
+        <div className="text-sm theme-text-secondary">
           v = <b>{v.toFixed(2)}</b> m/s ({msToMph(v).toFixed(1)} mph)
         </div>
       </div>
