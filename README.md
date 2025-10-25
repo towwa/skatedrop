@@ -1,6 +1,6 @@
 # Skate Drop & Turn G-Force Playground
 
-Interactive Vite + React playground for modeling a skateboard drop into a turn. Tweak drop height, radius, and speed assumptions, then watch the animation trace a pre-drop, concave arc, and runway while key stats update in real time.
+Interactive Vite + React playground for modeling a skateboard drop into a turn. Inspired by the Red Bull 80‑meter drop build, this simulator lets you tweak drop height, radius, and speed assumptions, then watch the animation trace a pre-drop, concave arc, and runway while key stats update in real time.
 
 ## Setup
 
